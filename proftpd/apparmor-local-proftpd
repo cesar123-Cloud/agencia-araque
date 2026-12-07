@@ -1,0 +1,15 @@
+# /etc/apparmor.d/local/proftpd
+# Reglas locales para el perfil AppArmor de ProFTPD (se recarga con:
+#   sudo apparmor_parser -r /etc/apparmor.d/proftpd)
+
+# mod_ldap (libldap) lee la configuracion general de LDAP
+/etc/ldap/ldap.conf r,
+
+# Antes de bajar privilegios, ProFTPD (root) entra en la carpeta del cliente,
+# que es de otro usuario con permisos 750: necesita saltarse los permisos DAC.
+capability dac_override,
+capability dac_read_search,
+
+# Carpetas de los clientes: leer, escribir, bloquear y enlazar
+/srv/hosting/ r,
+/srv/hosting/** rwkl,

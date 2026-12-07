@@ -1,0 +1,11 @@
+Certificado propio de FTPS (la clave privada NO se sube al repositorio):
+
+sudo mkdir -p /etc/proftpd/tls
+sudo openssl req -x509 -newkey rsa:4096 -sha256 -days 365 -nodes \
+  -keyout /etc/proftpd/tls/proftpd.key -out /etc/proftpd/tls/proftpd.crt \
+  -subj "/O=Agencia Araque/CN=ftp.agenciaaraque.lan" \
+  -addext "subjectAltName=DNS:ftp.agenciaaraque.lan,DNS:srv.agenciaaraque.lan"
+sudo chown root:root /etc/proftpd/tls/proftpd.key && sudo chmod 400 /etc/proftpd/tls/proftpd.key
+sudo chmod 644 /etc/proftpd/tls/proftpd.crt
+
+Clave root:root 400 porque AppArmor no deja a ProFTPD usar dac_override/dac_read_search.
