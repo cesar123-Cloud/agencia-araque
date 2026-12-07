@@ -1,0 +1,19 @@
+# Unidades organizativas y grupo de clientes
+# Se aplica con: sudo ldapadd -Q -Y EXTERNAL -H ldapi:/// -f estructura.ldif
+dn: ou=clientes,dc=agenciaaraque,dc=lan
+objectClass: organizationalUnit
+ou: clientes
+
+dn: ou=grupos,dc=agenciaaraque,dc=lan
+objectClass: organizationalUnit
+ou: grupos
+
+dn: ou=servicios,dc=agenciaaraque,dc=lan
+objectClass: organizationalUnit
+ou: servicios
+
+dn: cn=clientes,ou=grupos,dc=agenciaaraque,dc=lan
+objectClass: posixGroup
+cn: clientes
+gidNumber: 5000
+description: Clientes de hosting de la agencia

@@ -1,0 +1,8 @@
+# Cuenta de servicio para ProFTPD (solo lectura)
+# El hash real se genera con slappasswd y NO se guarda en el repositorio.
+dn: cn=proftpd,ou=servicios,dc=agenciaaraque,dc=lan
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+cn: proftpd
+description: Cuenta de servicio de ProFTPD (solo lectura)
+userPassword: {SSHA}CAMBIAR_POR_EL_HASH_DE_SLAPPASSWD

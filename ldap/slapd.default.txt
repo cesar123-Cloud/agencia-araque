@@ -1,0 +1,2 @@
+# Linea cambiada en /etc/default/slapd: LDAP solo en local
+SLAPD_SERVICES="ldap://127.0.0.1:389/ ldapi:///"
