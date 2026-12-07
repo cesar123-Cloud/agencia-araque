@@ -1,0 +1,8 @@
+# Nunca subir claves privadas ni secretos
+*.key
+*.pem
+*secret*
+*.env
+# Ficheros temporales
+*.bak
+*~
