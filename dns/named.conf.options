@@ -1,0 +1,33 @@
+// Red interna de la agencia: los unicos que pueden usar este DNS
+acl interna {
+    127.0.0.1;
+    192.168.50.0/24;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    // Escuchar solo en local y en la IP del servidor (no en IPv6)
+    listen-on { 127.0.0.1; 192.168.50.10; };
+    listen-on-v6 { none; };
+
+    // Solo la red interna puede preguntar
+    allow-query { interna; };
+
+    // Recursion (resolver nombres de Internet) solo para la red interna
+    recursion yes;
+    allow-recursion { interna; };
+    allow-query-cache { interna; };
+
+    // Transferencias de zona prohibidas
+    allow-transfer { none; };
+
+    // Para nombres de Internet, preguntar a estos DNS publicos
+    forwarders { 1.1.1.1; 9.9.9.9; };
+
+    // Comprobar las firmas DNSSEC de las respuestas de Internet
+    dnssec-validation auto;
+
+    // No revelar la version de BIND
+    version "no disponible";
+};

@@ -1,0 +1,6 @@
+$TTL 3600
+@   IN  SOA ns1.agenciaaraque.lan. admin.agenciaaraque.lan. (
+        2026120601 3600 900 604800 300 )
+
+@       IN  NS      ns1.agenciaaraque.lan.
+10      IN  PTR     srv.agenciaaraque.lan.

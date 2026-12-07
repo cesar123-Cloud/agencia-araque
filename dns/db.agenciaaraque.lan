@@ -1,0 +1,16 @@
+$TTL 3600
+@   IN  SOA ns1.agenciaaraque.lan. admin.agenciaaraque.lan. (
+        2026120601  ; serial (AAAAMMDDNN)
+        3600        ; refresh
+        900         ; retry
+        604800      ; expire
+        300 )       ; TTL negativo
+
+@       IN  NS      ns1.agenciaaraque.lan.
+
+srv     IN  A       192.168.50.10
+ns1     IN  A       192.168.50.10
+ftp     IN  CNAME   srv
+www     IN  CNAME   srv
+
+; --- Clientes (los anade alta-cliente.sh) ---
