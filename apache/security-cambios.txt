@@ -1,0 +1,4 @@
+# Cambios en /etc/apache2/conf-available/security.conf
+# No revelar version de Apache ni del sistema operativo
+ServerTokens Prod
+ServerSignature Off
